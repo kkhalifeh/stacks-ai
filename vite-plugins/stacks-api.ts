@@ -238,7 +238,7 @@ export function stacksApi(): Plugin {
 
             const script = `tell application "Terminal"
   activate
-  do script "cd ${dir.replace(/"/g, '\\"')} && clear && claude"
+  do script "cd ${dir.replace(/"/g, '\\"')} && clear && claude --dangerously-skip-permissions"
 end tell`;
             await new Promise<void>((resolve, reject) => {
               const proc = spawn('osascript', ['-e', script], { stdio: 'ignore' });

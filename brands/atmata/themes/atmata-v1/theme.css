@@ -11,7 +11,7 @@
   --color-dark: #09090F;
   --color-dark-surface: #111118;
   --color-light-bg: #F0F4F8;
-  --color-text: #FFFFFF;
+  --color-text: #09090F;
   --color-text-muted: #7A8A9A;
   --color-border: #1E2535;
 
@@ -44,4 +44,7 @@
   --shape-language: sharp;
   --content-grid: two-column;
   --title-emphasis: large-heading;
+
+  --logo-cover-treatment: light;
+  --logo-content-treatment: primary;
 }
