@@ -104,9 +104,20 @@ function StackViewer({ stackId, onBack }: StackViewerProps) {
   );
   const [activePdf, setActivePdf] = useState<string | null>(null);
 
-  useEffect(() => {
+  // Inject the stack's theme CSS during render (not useEffect) so the
+  // <style data-stack-theme> element is in the DOM BEFORE any child
+  // page commits. Child canvas components run useLayoutEffect to read
+  // structural CSS vars via getComputedStyle; if the theme were applied
+  // in a parent useEffect, children would read empty values on first
+  // mount and flash the launcher defaults before re-rendering.
+  useMemo(() => {
     applyStackTheme(activeStack);
     applyPrintPageSize(activeStack?.format);
+  }, [activeStack]);
+
+  // Tab + exported-PDF title reflects the open stack
+  useEffect(() => {
+    document.title = activeStack ? activeStack.name : 'Document Builder';
   }, [activeStack]);
 
   const handleExport = useCallback(async (binderId: string) => {
